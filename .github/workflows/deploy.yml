@@ -1,0 +1,56 @@
+# Deploy the React BAGVERSE build to GitHub Pages.
+#
+# IMPORTANT: this workflow deploys ONLY from the `react` branch and it
+# publishes the built `dist/` output — it never touches the `main` branch,
+# where the vanilla single-file demo lives. Never change `branches: [react]`
+# to `main`: that would overwrite the live vanilla site.
+#
+# One-time setup (run once, from a terminal — NOT via the GitHub MCP, which
+# rejects binary assets and large requests):
+#   git checkout -b react
+#   git push -u origin react
+# Then in GitHub repo Settings -> Pages -> Build and deployment, set
+# Source = "GitHub Actions". From then on, every push to `react` deploys.
+name: Deploy React BAGVERSE to GitHub Pages
+
+on:
+  push:
+    branches: [react]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
