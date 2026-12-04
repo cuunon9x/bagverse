@@ -104,3 +104,5 @@ Every push to `main` builds and deploys via
   the mobile bag zone, and the FLIP smoothness by eye — the headless
   Chromium in this VM cannot render (it exits without drawing), so no
   screenshot check was possible here.
+
+<!-- Deploy retry 2026-12-05 -->
