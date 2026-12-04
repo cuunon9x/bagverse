@@ -1,11 +1,11 @@
 # BAGVERSE — React version
 
-A React + TypeScript rebuild of the BAGVERSE luxury handbag concept site
-(the vanilla single-file demo lives on the `main` branch of
-[`cuunon9x/bagverse`](https://github.com/cuunon9x/bagverse) and stays the
-live site at <https://cuunon9x.github.io/bagverse/> until this version
-passes the vanilla comparison checklist — **do not merge this into `main`
-until then**).
+A React + TypeScript rebuild of the BAGVERSE luxury handbag concept site.
+It lives on the `main` branch of
+[`cuunon9x/bagverse`](https://github.com/cuunon9x/bagverse) — the only
+branch — and is the live site at <https://cuunon9x.github.io/bagverse/>.
+The original vanilla single-file demo is archived at
+`archive/index.html` on the same branch.
 
 ## Stack
 
@@ -38,7 +38,9 @@ src/components/        Header, CollectionScene, DetailScene (hotspots),
                        CartDrawer, InfoPanels
 src/App.tsx            the engine: slide, FLIP, Ken Burns, drag, keyboard,
                        scene show/hide, bag-zone positioning
-.github/workflows/deploy.yml  deploys ONLY the `react` branch to Pages
+.github/workflows/deploy.yml  deploys `main` to Pages on every push
+archive/index.html            the original vanilla single-file demo
+                              (archived 2026-12-04, 13.6 MB)
 ```
 
 ## Behaviour preserved from the vanilla demo
@@ -62,26 +64,25 @@ The vanilla mobile audit found at 390 px: a 61 px horizontal scroll in
 `section#sceneCol` (giant word at 44vw), a clipped 3rd thumbnail and a
 wrapping `01 / 03` counter. Fixed here in `src/index.css`:
 
-- `.scene-col` gets `overflow-x: clip` at ≤ 900 px
-- giant word reduced to 30vw with `max-width: 100vw`
+- `.scene-col` gets `overflow-x: clip`, `touch-action: pan-y` and
+  `overscroll-behavior: contain` at ≤ 900 px (a horizontal swipe can
+  never pan the scene sideways)
+- giant word reduced to 28vw with `max-width: 100vw`
 - pager counter `white-space: nowrap`, bottom bar may wrap, thumbnails
-  shrunk (2.9rem, 2.5rem ≤ 360 px), smaller arrows ≤ 360 px
+  shrunk (2.8rem, 2.5rem ≤ 360 px), smaller arrows (2.7rem)
+- on mobile the whole text block sits lower: `.col-left` top padding
+  9rem, so the words clear the model's face and the pager lands closer
+  to the bottom edge (2026-12-04)
 - the mobile bag tap zone is now positioned over the painted bag
   (measured per banner) instead of the generic CSS box
   (`positionBagUI` in `src/App.tsx`)
 
-## Deploying (separate branch — never touches vanilla on `main`)
+## Deploying (single branch: `main`)
 
-```bash
-git checkout -b react
-git add -A && git commit -m "React BAGVERSE"
-git push -u origin react
-```
-
-Then in GitHub repo **Settings → Pages → Build and deployment**, set
-Source = **GitHub Actions**. Every push to `react` then builds and deploys
-via `.github/workflows/deploy.yml`. The workflow is pinned to
-`branches: [react]` — do not change it to `main`.
+Every push to `main` builds and deploys via
+`.github/workflows/deploy.yml` (GitHub Actions). In GitHub repo
+**Settings → Pages → Build and deployment**, Source =
+**GitHub Actions**. The workflow is pinned to `branches: [main]`.
 
 > Do not push this with the GitHub MCP: it rejects binary files and large
 > requests. Push from a terminal (or the browser) instead.
