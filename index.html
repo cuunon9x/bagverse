@@ -504,9 +504,19 @@
 
       /* Collection scene — stacked on narrow screens. The banner stays
          fixed behind everything while the words scroll over it, and
-         the cover crop leans right so model and bag stay in frame. */
+         the cover crop leans right so model and bag stay in frame.
+         The scene is LOCKED to the banner horizontally: it can only
+         ever scroll vertically. The giant word used to be 44vw wide
+         (511px on a 390px phone) and the pager + thumbnails row was
+         wider than the screen too, so the scene became a sideways
+         scroller — a horizontal swipe dragged the whole top sideways
+         and left it stuck offset, cut off on the left. Now nothing
+         inside is wider than the viewport, overflow-x is clipped,
+         and touch-action: pan-y hands horizontal swipes to the JS
+         drag handler (which slides to the next collection) instead
+         of letting the browser pan the scene itself. */
       @media (max-width: 900px) {
-        .scene-col { overflow-y: auto; }
+        .scene-col { overflow-y: auto; overflow-x: clip; touch-action: pan-y; overscroll-behavior: contain; }
         .scene-col .bg-layer { position: fixed; }
         .scene-col .bg-banner { object-position: 80% 50%; }
         .col-left {
@@ -534,7 +544,16 @@
           padding: 1.6rem 1.2rem 2rem;
           align-items: center;
         }
-        .giant-col { left: 50%; top: 30%; font-size: 44vw; }
+        .giant-col { left: 50%; top: 30%; font-size: 28vw; }
+        /* Bottom row must fit the screen width exactly — smaller
+           arrows and thumbnails, tighter gaps, and the counter kept
+           on one line — so it can never push the scene sideways. */
+        .col-pager { gap: 0.6rem; }
+        .col-pager .count { font-size: 1.35rem; white-space: nowrap; }
+        .col-pager .count small { font-size: 0.95rem; }
+        .col-bottom .arrow-btn { width: 2.7rem; height: 2.7rem; }
+        .col-thumbs { gap: 0.45rem; }
+        .thumb { width: 2.8rem; height: 3.6rem; }
       }
 
       /* ---------- Detail scene ---------- */
