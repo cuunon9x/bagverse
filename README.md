@@ -103,3 +103,5 @@ via `.github/workflows/deploy.yml`. The workflow is pinned to
   the mobile bag zone, and the FLIP smoothness by eye — the headless
   Chromium in this VM cannot render (it exits without drawing), so no
   screenshot check was possible here.
+
+<!-- deploy: trigger fresh run for the mobile horizontal-slide fix -->
