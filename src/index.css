@@ -495,13 +495,18 @@
         .scene-col { overflow-y: auto; }
         .scene-col .bg-layer { position: fixed; }
         .scene-col .bg-banner { object-position: 80% 50%; }
+        /* Mobile: the whole text block sits lower (user request
+           2026-12-04) — the top padding pushes the eyebrow, title,
+           button and the bag caption below it down ~60px, so the
+           words clear the model's face and the pager lands closer
+           to the bottom edge. */
         .col-left {
           position: relative;
           left: auto;
           top: auto;
           transform: none;
           width: auto;
-          padding: 5.4rem 1.2rem 0;
+          padding: 9rem 1.2rem 0;
         }
         .col-title { font-size: clamp(2.6rem, 13vw, 3.6rem); }
         .bag-zone { right: 0; top: 30%; width: 48%; height: 42%; }
