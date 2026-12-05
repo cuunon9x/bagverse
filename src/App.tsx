@@ -436,12 +436,15 @@ function AppInner() {
 
       transitioningRef.current = true;
       const c = colById(p.col) ?? COLLECTIONS[0];
-      Promise.all([
-        preloadImage(asset(p.blend || p.full)),
-        preloadImage(asset(p.full)),
-        preloadImage(asset(c.hero)),
-      ]).then((imgs) => {
-        const blendImg = imgs[0];
+      // Fly on the bag photo alone: the flight only needs the blend
+      // image (the one that flies); the full photo is the ambient
+      // backdrop and the hero is a decorative figure, and both can
+      // arrive behind the flight. Waiting for all three used to freeze
+      // the screen for up to 1.2s after the tap on a phone — the same
+      // "khựng" fixed on SUSHI VERSE. fillDetailImgs still sets every
+      // detail image below; the browser finishes them from cache while
+      // the flight is running.
+      preloadImage(asset(p.blend || p.full)).then((blendImg) => {
         const nat: NatSize | null = blendImg.naturalWidth
           ? { w: blendImg.naturalWidth, h: blendImg.naturalHeight }
           : null;
@@ -477,7 +480,6 @@ function AppInner() {
         detail.style.opacity = '';
         showScene(detail);
         hideScene(sceneColRef.current);
-        layoutHotspots();
         flyClone(startRect, target, blendImg, { fadeIn: true }, (clone) => {
           if (detailImgRef.current) detailImgRef.current.style.opacity = '1';
           layoutHotspots();
@@ -499,6 +501,13 @@ function AppInner() {
             if (clone.parentNode) handoff();
           }, LANDING_FADE_MS + 180);
         });
+        // Lay out the hotspots once the flight is underway, not in the
+        // flight-start frame: the synchronous getBoundingClientRect /
+        // offsetWidth reads used to cost a dropped frame right as the
+        // bag started moving. Hotspots fade in at 0.55s+, so laying
+        // them out at ~350ms is still well before they appear (and the
+        // done callback above lays them out again as a safety net).
+        setTimeout(() => layoutHotspots(), 350);
       });
     },
     [dispatch, fillDetailImgs, flyClone, hideScene, layoutHotspots, showScene, stopAllKenBurns],
